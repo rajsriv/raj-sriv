@@ -1,0 +1,293 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --canvas: #f7f8fa;
+  --surface: #ffffff;
+  --surface-elevated: #eceff4;
+  --line-subtle: rgba(15, 23, 42, 0.08);
+  --line-silver: rgba(15, 23, 42, 0.16);
+  --text-primary: #0e1117;
+  --text-secondary: #4a5264;
+  --text-muted: #646e82;
+  --gemini-blue: #2563eb;
+  --gemini-iris: #6d4aff;
+  --gemini-pearl: #1e293b;
+}
+
+html,
+body {
+  background-color: var(--canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Graphite & subtle daylight Gemini text shine */
+.text-silver-gradient {
+  background: linear-gradient(180deg, #090b10 0%, #242a36 62%, #555e70 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gemini-silver {
+  background: linear-gradient(110deg, #0f172a 0%, #2563eb 36%, #6d4aff 70%, #1e293b 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: geminiShimmer 11s ease-in-out infinite;
+}
+
+/* Subtle daylight Gemini halo glow */
+.gemini-halo {
+  background: radial-gradient(
+      42% 42% at 32% 38%,
+      rgba(37, 99, 235, 0.1) 0%,
+      rgba(37, 99, 235, 0) 70%
+    ),
+    radial-gradient(
+      46% 46% at 68% 62%,
+      rgba(109, 74, 255, 0.09) 0%,
+      rgba(109, 74, 255, 0) 72%
+    ),
+    radial-gradient(
+      55% 55% at 50% 50%,
+      rgba(15, 23, 42, 0.03) 0%,
+      rgba(15, 23, 42, 0) 75%
+    );
+}
+
+/* Delicate frosted white glass card with hairline border & quiet shadow */
+.silver-card {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(252, 253, 255, 0.92) 60%, rgba(243, 245, 249, 0.92) 100%);
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  box-shadow: 0 12px 32px -24px rgba(15, 23, 42, 0.18);
+  transition: border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.silver-card:hover {
+  border-color: rgba(15, 23, 42, 0.18);
+  box-shadow: 0 22px 48px -24px rgba(15, 23, 42, 0.2),
+    0 0 36px -18px rgba(37, 99, 235, 0.16);
+}
+
+/* Compositor-only subtle floating & orbital motion */
+@keyframes floatSlowA {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes floatSlowB {
+  0%,
+  100% {
+    transform: translate3d(0, 4px, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes floatSlowC {
+  0%,
+  100% {
+    transform: translate3d(0, -3px, 0);
+  }
+  50% {
+    transform: translate3d(0, 9px, 0);
+  }
+}
+
+@keyframes geminiShimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes subtleOrbit {
+  from {
+    transform: rotate3d(1, 0.45, 0.2, 0deg);
+  }
+  to {
+    transform: rotate3d(1, 0.45, 0.2, 360deg);
+  }
+}
+
+@keyframes slowSpinZ {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slowSpinZReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes marqueeSubtle {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes sheenSweep {
+  0% {
+    transform: translate3d(-130%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.22;
+  }
+  60% {
+    opacity: 0.08;
+  }
+  100% {
+    transform: translate3d(240%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.animate-float-a {
+  animation: floatSlowA 9s ease-in-out infinite;
+}
+
+.animate-float-b {
+  animation: floatSlowB 11.5s ease-in-out infinite;
+}
+
+.animate-float-c {
+  animation: floatSlowC 10.2s ease-in-out infinite;
+}
+
+.group:hover .animate-float-a,
+.group:hover .animate-float-b,
+.group:hover .animate-float-c,
+.pause-on-hover:hover {
+  animation-play-state: paused;
+}
+
+.animate-spin-slow {
+  animation: slowSpinZ 38s linear infinite;
+}
+
+.animate-spin-slow-reverse {
+  animation: slowSpinZReverse 52s linear infinite;
+}
+
+.animate-marquee-subtle {
+  animation: marqueeSubtle 42s linear infinite;
+}
+
+.sheen-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.sheen-layer::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: 0;
+  width: 38%;
+  height: 140%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.65) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  opacity: 0;
+  transform: translate3d(-130%, 0, 0) skewX(-22deg);
+}
+
+.group:hover .sheen-layer::after {
+  animation: sheenSweep 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 3D Helpers */
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.perspective-stage {
+  perspective: 1200px;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f7f8fa;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.18);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.32);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .text-gemini-silver,
+  .animate-float-a,
+  .animate-float-b,
+  .animate-float-c,
+  .animate-spin-slow,
+  .animate-spin-slow-reverse,
+  .animate-marquee-subtle {
+    animation: none !important;
+  }
+  .group:hover .sheen-layer::after {
+    animation: none !important;
+  }
+}
